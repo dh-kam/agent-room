@@ -1,0 +1,13 @@
+/agent-room
+*.sqlite
+*.sqlite-*
+sidecar-state.json
+sidecar-pause
+*.outbox.jsonl
+panes.json
+*.db
+*.db-*
+.env
+.env.*
+!.env.example
+coverage.out
