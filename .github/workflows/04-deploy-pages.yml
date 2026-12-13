@@ -26,8 +26,12 @@ jobs:
           cp README.ko.md site/index.ko.md
           cp docs/*.md site/docs/ 2>/dev/null || true
       - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./site
+          destination: ./_site
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
