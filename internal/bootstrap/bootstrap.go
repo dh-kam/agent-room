@@ -16,7 +16,13 @@ import (
 	"github.com/dh-kam/agent-room/internal/usecase"
 )
 
+var Version = "dev"
+
 func Run(args []string) error {
+	if len(args) >= 1 && (args[0] == "--version" || args[0] == "version") {
+		fmt.Println("agent-room", Version)
+		return nil
+	}
 	if len(args) < 1 {
 		return fmt.Errorf("usage: agent-room <hub|sidecar|doctor|init> [flags]")
 	}
