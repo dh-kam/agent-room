@@ -1,0 +1,33 @@
+name: "[04] Deploy to Pages"
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "README.md", "README.ko.md", ".github/workflows/04-deploy-pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir -p site/docs
+          cp README.md site/index.md
+          cp README.ko.md site/index.ko.md
+          cp docs/*.md site/docs/ 2>/dev/null || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
