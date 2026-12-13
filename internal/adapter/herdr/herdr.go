@@ -152,7 +152,10 @@ func findState(node any, pane string) (string, string, bool) {
 		}
 		return fk, fs, found
 	case map[string]any:
-		state := domain.StrField(n, "state")
+		state := domain.StrField(n, "agent_status")
+		if state == "" {
+			state = domain.StrField(n, "state")
+		}
 		if state == "" {
 			state = domain.StrField(n, "status")
 		}

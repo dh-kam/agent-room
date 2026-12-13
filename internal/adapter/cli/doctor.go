@@ -151,8 +151,8 @@ func RunDoctor(args []string) error {
 	}
 	if _, err := exec.LookPath("herdr"); err == nil {
 		herdr := report["herdr"].(map[string]any)
-		herdr["agent_list"] = doctorRun([]string{"herdr", "agent", "list", "--json"}, 15*time.Second)
-		herdr["workspace_list"] = doctorRun([]string{"herdr", "workspace", "list", "--json"}, 15*time.Second)
+		herdr["agent_list"] = doctorRun([]string{"herdr", "agent", "list"}, 15*time.Second)
+		herdr["workspace_list"] = doctorRun([]string{"herdr", "workspace", "list"}, 15*time.Second)
 	}
 	env := report["env"].(map[string]any)
 	for _, key := range []string{"HERDR_PANE_ID", "HERDR_WORKSPACE_ID", "HERDR_TAB_ID", "TERM_PROGRAM"} {

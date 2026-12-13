@@ -92,7 +92,7 @@ func RunSidecar(args []string) error {
 	fs.StringVar(&o.workspace, "workspace", "default", "workspace")
 	fs.StringVar(&o.panesPath, "panes", "", "JSON file: {agent: herdr_pane_id}")
 	fs.StringVar(&o.wakeCmd, "wake-cmd", "", "herdr prompt template with {pane} and {text}; omit for dry-run")
-	fs.StringVar(&o.herdrStateCmd, "herdr-state-cmd", "herdr agent list --json", "herdr state template with {pane}")
+	fs.StringVar(&o.herdrStateCmd, "herdr-state-cmd", "herdr agent list", "herdr state template with {pane}")
 	fs.StringVar(&o.herdrScreenCmd, "herdr-screen-cmd", "herdr pane read {pane}", "herdr screen template with {pane}")
 	fs.StringVar(&o.pausePath, "pause-file", "sidecar-pause", "while this file exists, no wakes are injected")
 	fs.IntVar(&o.stableSeconds, "stable-seconds", 3, "idle/done must hold this long before injecting")
