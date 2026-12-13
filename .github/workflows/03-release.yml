@@ -1,0 +1,28 @@
+name: "[03] Release"
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build binaries
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
+            GOOS=${target%/*} GOARCH=${target#*/} CGO_ENABLED=0 go build -trimpath \
+              -ldflags "-s -w -X github.com/dh-kam/agent-room/internal/bootstrap.Version=${VERSION}" \
+              -o "dist/agent-room-${VERSION}-${target%/*}-${target#*/}" ./cmd/agent-room
+          done
+          cd dist && sha256sum agent-room-* > checksums.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
